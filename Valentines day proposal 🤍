@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine ðŸ’˜</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      padding: 2.5rem 3rem;
+      border-radius: 24px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+      max-width: 420px;
+      animation: pop 0.8s ease;
+      position: relative;
+    }
+    h1 {
+      color: #e63946;
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+    p {
+      color: #444;
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+    button {
+      padding: 0.8rem 1.6rem;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .yes {
+      background: #e63946;
+      color: white;
+      box-shadow: 0 8px 20px rgba(230,57,70,0.4);
+    }
+    .yes:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 12px 28px rgba(230,57,70,0.55);
+    }
+    .no {
+      background: #f1f1f1;
+      color: #333;
+      position: relative;
+    }
+    .heart {
+      position: absolute;
+      color: #e63946;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-120vh) scale(1.8); opacity: 0; }
+    }
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Mashudu Njabulo ðŸ’–</h1>
+    <p>
+      Even though we havenâ€™t met in person yet,<br />
+      my heart chose you a long time ago.<br /><br />
+      Since <strong>26 June 2022</strong>, youâ€™ve been my person.<br />
+      We celebrate us every <strong>12 January</strong> â€” my birthday, our love.<br /><br />
+      And on <strong>20 September 2031</strong>, I know Iâ€™ll be standing there,
+      choosing you forever.<br /><br />
+      I love you, and I want to build a life and a family with you.<br /><br />
+      So tell meâ€¦ will you be my Valentine? ðŸ’•
+    </p>
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES ðŸ’˜</button>
+      <button class="no" onmouseover="runAway(this)">No ðŸ™ƒ</button>
+    </div>
+  </div>
+
+  <script>
+    function sayYes() {
+      for (let i = 0; i < 40; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.innerText = 'â¤ï¸';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.bottom = '-20px';
+        heart.style.fontSize = (16 + Math.random() * 28) + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+      setTimeout(() => {
+        alert('YAY!!! ðŸ¥°\nHappy Valentineâ€™s Day ðŸ’•');
+      }, 300);
+    }
+
+    function runAway(btn) {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+</body>
+</html>
